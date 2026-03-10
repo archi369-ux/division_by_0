@@ -1,0 +1,140 @@
+
+Zero‑Set Detector Algebra
+A semantic subtheory of totalized division for exact zero detection
+
+
+Abstract (revised)
+This document isolates a narrow, review‑stable subtheory that survives careful scrutiny when division by zero is introduced as a primitive semantic operation. The resulting algebra does not aim to preserve reciprocal or cancellation laws at zero. Instead, it yields an exact, total, and evaluation‑stable calculus of zero‑tests, point detectors, finite Boolean combinations of zero‑sets, and finite‑support function patching. The construction embeds Boolean logic of equality inside arithmetic via semantic evaluation rather than symbolic rewriting.
+
+
+1. Scope and positioning (clarified)
+The purpose of this document is not to replace ordinary fraction theory or to rehabilitate inverse arithmetic at zero. It formalizes a minimal semantic layer that remains consistent and useful when division by zero is admitted only as a primitive evaluation rule.
+In scope
+
+Exact equality tests and zero‑set detectors
+Point detectors and finite unions/intersections
+Boolean algebra of zero conditions
+Finite‑support function algebra
+Finite point patching of arbitrary functions
+Multivariable finite‑support extensions
+Out of scope (explicitly excluded)
+
+Reciprocal or inverse interpretation at denominator 0
+Cancellation through zero
+Cross‑multiplication
+Interval, sign, order, or limit logic
+Claims of analytic or physical meaning
+
+
+Interpretive warning. Division by zero in this document is not interpreted as inversion. Its sole role is semantic: to return the numerator when the denominator evaluates to zero.
+
+
+
+
+2. Base semantics (strengthened)
+Let K be a fixed field or integral domain (e.g. ℚ or ℝ). All arithmetic is classical except for one primitive semantic rule.
+Primitive division rule
+
+If b ≠ 0, then a / b is ordinary division.
+If b = 0, then a / 0 := a.
+In particular, 0 / 0 = 0.
+Evaluation discipline (made explicit)
+All expressions are evaluated bottom‑up:
+
+All subexpressions are evaluated to elements of K.
+Division is applied only after denominator evaluation.
+This excludes syntax‑dependent behavior such as distinguishing a/(x−x) from a/0.
+
+
+Non‑conservativity note. This system is not an equational extension of classical arithmetic when division by zero appears; only semantic evaluation is sound.
+
+
+
+
+3. Immediate consequences (notation clarified)
+
+Transparent zero division: For any evaluated expression E, E/0 = E.
+Nested stability: (a/0)/0 = a; a/(b/0) = a/b after semantic reduction of b/0.
+Totality of x/x: Defined for all x, with value 1 if x ≠ 0 and 0 if x = 0.
+
+
+4. Detector layer (conceptual framing added)
+Define, for any expression or function f(x):
+
+Zero detector:
+D_f(x) := 1 − f(x)/f(x)
+
+Nonzero detector:
+N_f(x) := f(x)/f(x)
+
+These expressions always evaluate into {0,1}.
+Core properties
+
+D_f(x) = 1 iff f(x) = 0
+N_f(x) = 1 iff f(x) ≠ 0
+D_f^2 = D_f, N_f^2 = N_f
+D_f + N_f = 1, D_f N_f = 0
+
+
+These identities hold because detectors are evaluated Boolean values, not because fraction laws extend across zero.
+
+
+
+
+5. Point detectors and finite sets (finiteness emphasized)
+For a ∈ K define
+E_a(x) := D_{x−a}(x)
+
+E_a(x) = 1 iff x = a
+E_a(x) = 0 otherwise
+Distinct point detectors are orthogonal: E_a E_b = 0 for a ≠ b.
+For a finite set S = {a₁,…,aₙ}:
+χ_S(x) := Σ E_{a_i}(x)
+or equivalently
+χ_S(x) = 1 − Π(x−a_i) / Π(x−a_i)
+
+
+6. Boolean algebra of zero‑sets (explicit interpretation)
+Because detectors take values in {0,1}, arithmetic operations realize exact Boolean logic on zero conditions:
+
+Intersection: D_f D_g
+Union: D_f + D_g − D_f D_g
+Complement: 1 − D_f
+This embeds the Boolean algebra of finite zero‑sets directly into arithmetic expressions without introducing a separate logical language.
+
+
+7. Finite‑support function algebra (basis interpretation)
+A function F: K → K has finite support if it is nonzero at finitely many points.
+Every such function has a unique representation:
+F(x) = Σ_{a∈S} F(a) E_a(x)
+The functions {E_a} act as an orthogonal idempotent basis, yielding coordinatewise multiplication:
+(Σ f_a E_a)(Σ g_a E_a) = Σ (f_a g_a) E_a
+
+
+8. Finite point patching (unchanged, but highlighted)
+Given any base function G(x) and finite set {a_i} with target values {c_i}:
+F(x) := G(x) + Σ (c_i − G(a_i)) E_{a_i}(x)
+Then F = G away from the chosen points and F(a_i) = c_i.
+
+
+9. Multivariable extension
+For x = (x₁,…,x_n) and a = (a₁,…,a_n):
+E_a(x) := Π E_{a_i}(x_i)
+Finite‑support functions on Kⁿ behave identically under this construction.
+
+
+10. Failure boundary (unchanged, but promoted)
+No inverse‑style identities extend across denominator 0. In particular:
+
+(a/b)·b = a fails when b=0.
+x·(1/x) = x/x, not 1.
+Cross‑multiplication is unsound at zero.
+
+
+Safe rewriting principle: Only rewrite expressions after all divisions whose denominators evaluate to zero or nonzero have been resolved.
+
+
+
+
+11. Summary
+This document presents a conservative, evaluation‑stable zero‑set detector algebra generated from the primitive semantic rule a/0 = a. Its natural domain is finite zero‑set logic, exact equality detection, finite‑support functions, and finite exceptional‑value patching. It makes no claims about limits, continuity, or reciprocal algebra and is not intended as a global replacement for field arithmetic.
